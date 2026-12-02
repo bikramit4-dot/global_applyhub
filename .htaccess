@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------
+# Apply Hub Educational Network
+# Document root: this folder. Everything is routed through public/
+# so app code, config, storage and vendor files are never served.
+# ---------------------------------------------------------------
+
+Options -Indexes
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Internal folders and files are never public.
+    RewriteRule ^(app|config|database|routes|storage|vendor)(/|$) - [F]
+    RewriteRule ^(README\.md|\.env\.example|\.gitignore|\.env)$ - [F]
+    RewriteRule ^\.(?!well-known/) - [F]
+
+    # Requests already targeting public/ are served as they are.
+    RewriteRule ^public/ - [L]
+
+    # Static assets.
+    RewriteRule ^(css|js|images|img|resources|uploads)(/.*)?$ public/$1$2 [L]
+
+    # Admin panel assets (public/admin/css, public/admin/js).
+    RewriteRule ^admin/(css|js|images|img)(/.*)?$ public/admin/$1$2 [L]
+
+    # Admin panel has its own front controller.
+    RewriteRule ^admin(/.*)?$ public/admin/index.php [L,QSA]
+
+    # Public front controller: pages, sitemap.xml and robots.txt.
+    RewriteRule ^ public/index.php [L,QSA]
+</IfModule>
+
+# Never expose dotfiles (.env, .git and similar).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Compression and caching for static files.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# UTF-8 everywhere.
+AddDefaultCharset UTF-8

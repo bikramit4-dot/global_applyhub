@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="favicon-title">
+  <title id="favicon-title">ApplyHub</title>
+  <path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#fff" stroke="#4776B8" stroke-width="3"/>
+  <path d="M32 9 51 20v24L32 55 13 44V20Z" fill="#873B91"/>
+  <path d="m32 21 15 5-15 5-15-5Zm-10 8 10 3 10-3-3 12H25Zm22-5 2 14h-3l-2-12Z" fill="#fff"/>
+  <path d="M20 43h24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

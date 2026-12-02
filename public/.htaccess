@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------
+# public/ - the only web-accessible folder
+# ---------------------------------------------------------------
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct execution of anything that is not a real file or folder.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Uploaded files must never execute as code.
+<FilesMatch "\.(php|phtml|phar|php3|php4|php5|php7|php8|pl|py|cgi|sh|asp|aspx|jsp)$">
+    <If "%{REQUEST_URI} =~ m#^/uploads/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>

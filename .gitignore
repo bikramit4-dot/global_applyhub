@@ -1,0 +1,25 @@
+# Environment secrets
+.env
+
+# Uploaded and private student files
+public/uploads/*
+!public/uploads/.gitkeep
+storage/private/*
+!storage/private/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+storage/mail/*
+!storage/mail/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor folders
+.idea/
+.vscode/

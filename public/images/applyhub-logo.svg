@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">ApplyHub Educational Network</title>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#873B91"/>
+      <stop offset="1" stop-color="#4776B8"/>
+    </linearGradient>
+  </defs>
+  <path d="M110 8 190 54a28 28 0 0 1 14 24v74a28 28 0 0 1-14 24l-80 46a28 28 0 0 1-28 0L2 176a28 28 0 0 1-14-24V78A28 28 0 0 1 2 54L82 8a28 28 0 0 1 28 0Z" transform="translate(18 0)" fill="none" stroke="#4776B8" stroke-width="6"/>
+  <path d="m128 28 66 38v76l-66 38-66-38V66Z" fill="#873B91"/>
+  <path d="m128 77 43 14-43 15-43-15Zm-28 22 28 10 28-10-7 32h-42Zm59-7 7 31h-6l-4-27Z" fill="#fff"/>
+  <path d="M95 133h66" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text x="235" y="119" fill="url(#brand)" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">ApplyHub</text>
+  <text x="238" y="163" fill="#4776B8" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400">Educational Network</text>
+</svg>
